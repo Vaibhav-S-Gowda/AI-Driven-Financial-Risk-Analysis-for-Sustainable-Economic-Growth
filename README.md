@@ -1,21 +1,7 @@
-<div align="center">
-  <img src="https://img.shields.io/badge/Status-Production%20Ready-success?style=for-the-badge" alt="Production Ready">
-  <img src="https://img.shields.io/badge/Python-3.9+-blue?style=for-the-badge&logo=python" alt="Python">
-  <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JS-orange?style=for-the-badge&logo=javascript" alt="HTML/CSS/JS">
-  <img src="https://img.shields.io/badge/ML-Scikit--Learn-yellow?style=for-the-badge&logo=scikit-learn" alt="Scikit-Learn">
-  <img src="https://img.shields.io/badge/Hosted-Streamlit%20Cloud-FF4B4B?style=for-the-badge&logo=streamlit" alt="Streamlit Cloud">
-</div>
-
-<br/>
-
 <h1 align="center">◈ FinRisk AI — Financial Risk Intelligence Platform</h1>
 
 <p align="center">
   <i>An AI-powered dashboard that unifies credit risk prediction, ESG sustainability intelligence, Monte Carlo portfolio simulation, and market segmentation into a single decision-making interface.</i>
-</p>
-
-<p align="center">
-  <a href="https://finriskai.streamlit.app"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Open in Streamlit"></a>
 </p>
 
 ## Live Preview
@@ -69,59 +55,6 @@ graph LR
 | Manual segmentation | **K-Means clustering** that auto-identifies risk-ESG quadrants |
 | Weekly PDF reports | **Real-time interactive dashboard** with filters, sorting, and pagination |
 | No decision support | **What-If Decision Intelligence Simulator** for real-time credit approval modeling |
-
----
-
-## Dashboard Modules
-
-The platform is organized into **6 navigable sections**, accessible via a sidebar:
-
-### 1. Monte Carlo Simulation Lab *(Default View)*
-- Geometric Brownian Motion (GBM) portfolio projection — runs entirely **client-side in JavaScript**
-- Configurable parameters: initial investment, time horizon, annual return, volatility, inflation, monthly contributions
-- Computes **VaR (95%)**, Probability of Profit, P5/P25/P50/P75/P95 confidence bands
-- **Dual-scenario comparison** (Scenario A vs B) with side-by-side risk metrics
-- 2D simulation paths chart and **3D surface visualization** via Plotly
-- Final value histogram, real (inflation-adjusted) vs nominal toggling
-- Portfolio Overview donut chart, Risk Score breakdown, Risk Alerts, and Scheduled Reviews panels
-- Interactive date picker / calendar widget
-
-### 2. Credit Risk Analysis
-- `RandomForestClassifier` for binary loan default prediction
-- AUC score, high-risk entity count, total applicants, confusion matrix
-- Feature importance bar chart (SHAP-style explainability)
-- Risk breakdown with percentile-based bucketing (Critical / High / Moderate / Low / Under Review)
-- **Decision Intelligence Simulator (What-If)** — interactive sliders for Income, Loan Amount, and Probability of Default that compute real-time:
-  - Auto-Approve / Manual Review / Auto-Reject decisions
-  - Approved credit limit & interest rate
-  - Monthly payment estimate
-  - Animated gauge with risk tier visualization
-
-### 3. ESG Sustainability Lab
-- Real World Bank indicators: CO₂ emissions, energy use, electricity access, unemployment, internet penetration, GDP growth, FDI, inflation
-- Normalized 0–100 pillar scores for **Environment**, **Social**, and **Governance**
-- ESG trend chart (year-over-year), pillar contribution doughnut, and deep-dive sub-metrics
-- AI-generated ESG insights (YoY change, strongest/weakest pillar, below-threshold count)
-- 3D Entity Landscape scatter plot
-
-### 4. Financial Clustering Lab
-- `KMeans (k=4)` segmentation on financial features: Income, Credit Score, Spending Score, Transaction Count, Savings Ratio
-- Cluster averages comparison table
-- **3D Plotly scatter plot** of cluster distributions with loss surface equations
-- Entities analyzed count and algorithm display
-
-### 5. Platform Overview
-- Real-time KPIs: Portfolio Value, AI Risk Score, ESG Average, High-Risk Entity %
-- ML model performance cards (Regression R², Classification AUC, Clustering segments)
-- Sector Risk Distribution bar chart and ESG Breakdown radar chart
-- Risk Score Trend and ESG Score Trend time-series charts
-- **Top 150 Risky Entities table** with sorting, filtering (sector, risk level, ESG range), and pagination
-- Explainable AI — Feature Impact Analysis with key risk driver explanations
-
-### 6. Settings
-- User preferences: theme, timezone, layout density, currency, date format
-- Portfolio risk configuration: risk tolerance, risk model, max sector exposure, rebalancing threshold
-- Advanced: Monte Carlo runs, confidence interval, session timeout
 
 ---
 
@@ -180,49 +113,6 @@ graph TD
 2. **Landing** (`?nav=landing`) — Renders `landing.html` with base64-inlined images, zero model loading for instant display.
 3. **Dashboard** (`?nav=dashboard`) — Shows a premium animated loader while `@st.cache_resource` loads all pickled models and datasets. `dashboard.py` builds a `DASHBOARD_DATA` JSON blob from the models + DataFrames, injects it into the HTML, inlines CSS/JS, and renders via `components.html`.
 4. **Client-side** — Chart.js and Plotly render all visualizations. The Monte Carlo GBM engine runs entirely in the browser with no backend calls.
-
----
-
-## Project Structure
-
-```
-AI-Driven-Financial-Risk-Analysis/
-├── backend/
-│   ├── app.py                        # Streamlit entry point & URL-based routing
-│   ├── config.py                     # ESG indicator configuration (8 World Bank indicators)
-│   ├── data_processor.py             # Data loading, encoding, feature engineering
-│   ├── models/
-│   │   ├── classification_engine.py  # RandomForestClassifier training script
-│   │   ├── classification_model.pkl  # Trained classifier (~1.4 MB)
-│   │   ├── regression_engine.py      # RandomForestRegressor training script
-│   │   ├── regression_model.pkl      # Trained regressor (~92 MB)
-│   │   ├── clustering_engine.py      # KMeans training script
-│   │   ├── clustering_model.pkl      # Trained KMeans
-│   │   ├── clustering_scaler.pkl     # StandardScaler for clustering features
-│   │   └── data_processor.pkl        # Serialized DataProcessor with fitted encoders
-│   └── views/
-│       ├── dashboard.py              # Python → JSON data pipeline (700+ lines)
-│       └── landing.py                # Landing page renderer with base64 image inlining
-├── frontend/
-│   ├── dashboard.html                # Main SaaS dashboard (6 modules, 794 lines)
-│   ├── dashboard.css                 # Dashboard styles (~44 KB)
-│   ├── dashboard.js                  # Dashboard logic + GBM Monte Carlo engine (~64 KB)
-│   ├── landing.html                  # Marketing landing page
-│   ├── landing.css                   # Landing page styles
-│   ├── landing.js                    # Landing page interactions
-│   └── assets/
-│       ├── favicon.png               # App favicon
-│       ├── dashboard-og.png          # OG meta image for social sharing
-│       └── hero-card.png             # Landing page hero image
-├── data/
-│   ├── credit_risk_dataset.csv       # 32K loan records with default labels (~1.8 MB)
-│   ├── financial_dataset.csv         # 1K entity financial profiles (~60 KB)
-│   ├── esgdata.csv                   # World Bank ESG indicators (~13 MB, pre-converted)
-│   └── esgdata_download-*.xlsx       # Original World Bank ESG Excel (~10 MB)
-├── requirements.txt
-├── LICENSE                           # MIT License
-└── README.md
-```
 
 ---
 
@@ -304,9 +194,3 @@ Key deployment details:
 - All frontend assets (images, CSS, JS) are inlined into the HTML at render time for iframe compatibility
 
 ---
-
-## License
-
-This project is open-sourced under the **MIT License** — see [LICENSE](./LICENSE) for details.
-
-<p align="center"><sub>Built by <a href="https://github.com/Vaibhav-S-Gowda">Vaibhav S Gowda</a> · AI-driven finance for sustainable, ESG-compliant investment strategies</sub></p>
